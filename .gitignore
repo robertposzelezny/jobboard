@@ -1,0 +1,21 @@
+# zależności i buildy
+node_modules/
+dist/
+build/
+coverage/
+
+# zmienne środowiskowe – do repozytorium trafia tylko przykład
+.env
+.env.*
+!.env.example
+
+# logi
+logs/
+*.log
+npm-debug.log*
+
+# IDE i system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
