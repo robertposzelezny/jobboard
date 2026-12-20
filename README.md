@@ -6,7 +6,7 @@ Backend: **NestJS (TypeScript) w Clean Architecture** + **Prisma** + **PostgreSQ
 - **Autor:** Robert Poszelężny, gr. L3
 - **Przedmiot:** Programowanie Aplikacji Webowych (EF/AA-DI) – TematAPI2026
 - **Dokumentacja projektu (Google Docs):** _link zostanie dodany_
-- **Status:** etap 0 – koncepcja (model danych, kontrakt API, środowisko Docker + Git)
+- **Status:** etap 1 – inicjalizacja backendu (NestJS w Clean Architecture, Prisma + PostgreSQL, Swagger, Docker Compose)
 
 ---
 
@@ -94,21 +94,23 @@ docker compose up --build
 docker compose exec backend npx prisma db seed   # konto administratora, kategorie i przykładowe oferty
 ```
 
+Kontener `backend` przy starcie wykonuje migracje bazy (`prisma migrate deploy`).
+
 | Usługa | Adres |
 |---|---|
-| Frontend | http://localhost:5173 |
 | API | http://localhost:3000/api/v1 |
 | Swagger | http://localhost:3000/api/docs |
 | Adminer | http://localhost:8080 (serwer: `db`) |
 
-> Na etapie koncepcji, zanim powstaną katalogi `backend/` i `frontend/`, można uruchomić samą bazę (po `cp .env.example .env`): `docker compose up -d db adminer`.
+Frontend działa z osobnego repozytorium pod http://localhost:5173 – ten adres jest dozwolony w `CORS_ORIGIN`.
 
-### 2. Lokalnie (baza w Dockerze, API i frontend z npm)
+### 2. Lokalnie (baza w Dockerze, API z npm)
 
 ```bash
 docker compose up -d db
-cd backend && npm install && npx prisma migrate dev && npm run start:dev
-cd ../frontend && npm install && npm run dev
+npm install
+npx prisma migrate dev
+npm run start:dev
 ```
 
 ---
@@ -126,7 +128,6 @@ Wzór w pliku `.env.example` (plik `.env` nie trafia do repozytorium).
 | `JWT_EXPIRES_IN` | `1h` | ważność tokenu |
 | `CORS_ORIGIN` | `http://localhost:5173` | dozwolony adres frontendu |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | `admin@jobboard.local` | konto administratora z seeda |
-| `VITE_API_URL` | `http://localhost:3000/api/v1` | adres API dla frontendu |
 
 ---
 
@@ -338,7 +339,7 @@ jobboard/
 ## 🗺 Plan realizacji
 
 - [x] Etap 0 – koncepcja: user stories, ERD, kontrakt API, repozytorium, docker-compose
-- [ ] Etap 1 – inicjalizacja backendu: NestJS, katalogi Clean Architecture, ConfigModule, Prisma, Swagger, `/health`
+- [x] Etap 1 – inicjalizacja backendu: NestJS, katalogi Clean Architecture, ConfigModule, Prisma, Swagger, `/health`
 - [ ] Etap 2 – kategorie i oferty: CRUD, paginacja, filtrowanie, sortowanie
 - [ ] Etap 3 – rejestracja, logowanie JWT, role i sprawdzanie autora
 - [ ] Etap 4 – aplikacje: aplikowanie, statusy, zamykanie zlecenia, endpointy `/me`

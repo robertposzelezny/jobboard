@@ -17,7 +17,7 @@ services:
       retries: 10
 
   backend:
-    build: ./backend
+    build: .
     restart: unless-stopped
     env_file: .env
     environment:
@@ -27,17 +27,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-
-  frontend:
-    build:
-      context: ./frontend
-      args:
-        VITE_API_URL: ${VITE_API_URL}
-    restart: unless-stopped
-    ports:
-      - "5173:80"
-    depends_on:
-      - backend
 
   adminer:
     image: adminer
