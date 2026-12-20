@@ -302,28 +302,21 @@ Akceptacja aplikacji na zlecenie (`TASK`) dodatkowo zamyka ofertę (`CLOSED`) i 
 
 ## 📂 Struktura projektu
 
+To repozytorium zawiera backend (API – NestJS, Clean Architecture). Frontend (React + Vite + MUI) jest rozwijany w osobnym repozytorium.
+
 ```
 jobboard/
-├── backend/                     # API – NestJS, Clean Architecture
-│   ├── prisma/                  # schema.prisma, migracje, seed
-│   ├── src/
-│   │   ├── domain/              # encje, value objects, reguły, błędy domenowe
-│   │   ├── application/         # use case'y (auth, offers, applications, categories) i porty
-│   │   ├── infrastructure/      # config, persistence (Prisma), security (bcrypt, JWT)
-│   │   ├── presentation/http/   # controllers, dto, guards, filters
-│   │   ├── modules/             # moduły NestJS – composition root
-│   │   ├── app.module.ts
-│   │   └── main.ts
-│   ├── test/                    # testy e2e
-│   └── Dockerfile
-├── frontend/                    # SPA – React + Vite + MUI
-│   ├── src/
-│   │   ├── app/                 # router, providery
-│   │   ├── api/                 # klient HTTP (Axios + Bearer) i serwisy API
-│   │   ├── features/            # auth, offers, applications (widoki, hooki)
-│   │   ├── components/          # komponenty wspólne
-│   │   └── types/               # typy kontraktu API
-│   └── Dockerfile
+├── prisma/                  # schema.prisma, migracje, seed
+├── src/
+│   ├── domain/              # encje, value objects, reguły, błędy domenowe
+│   ├── application/         # use case'y (auth, offers, applications, categories) i porty
+│   ├── infrastructure/      # config, persistence (Prisma), security (bcrypt, JWT)
+│   ├── presentation/http/   # controllers, dto, guards, filters
+│   ├── modules/             # moduły NestJS – composition root
+│   ├── app.module.ts
+│   └── main.ts
+├── test/                    # testy e2e
+├── Dockerfile
 ├── docker-compose.yml
 ├── .env.example
 ├── .gitignore
