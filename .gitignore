@@ -3,6 +3,8 @@ node_modules/
 dist/
 build/
 coverage/
+*.tsbuildinfo
+src/infrastructure/persistence/generated/
 
 # zmienne środowiskowe – do repozytorium trafia tylko przykład
 .env
